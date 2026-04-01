@@ -91,13 +91,6 @@ public abstract class AEnemy : MonoBehaviour
             GoToNextPoint();
         }
 
-        /*
-        if (_closestTower == null)
-        {
-            FindTower();
-        }
-        */
-
         if (_closestTower != null)
         {
             if (!_closestTower.gameObject.activeInHierarchy || Vector3.Distance(transform.position, _closestTower.transform.position) > _radius)

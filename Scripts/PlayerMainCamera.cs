@@ -1,5 +1,3 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.EventSystems;
 
@@ -14,14 +12,14 @@ public class PlayerMainCamera : MonoBehaviour
     private float _zoomSpeed = 200f;
 
     [SerializeField]
-    private float minX, maxX;//Border limit by X
+    private float _minX, _maxX;
     [SerializeField]
-    private float minZ, maxZ; //Border limit by Z
+    private float _minZ, _maxZ;
 
     [SerializeField]
-    private float minFOV = 40f;//Min zoom distance
+    private float _minFOV = 40f;
     [SerializeField]
-    private float maxFOV = 80f;//Max zoom distance
+    private float _maxFOV = 80f;
 
 
     private BaseTower _currentBaseTower;
@@ -65,20 +63,6 @@ public class PlayerMainCamera : MonoBehaviour
                 _currentBaseTower = null;
                 UIManager.Instance.CloseTowerImages();
             }
-
-            /*
-            if (_currentBaseTower == null) return;
-
-            if (_canSelect)
-            {
-            _currentBaseTower.Selected();
-            }
-            else
-            {
-            _currentBaseTower.ShowRangeRadius(false);
-            _currentBaseTower = null;
-            }
-            */
         }
 
         CameraMove();
@@ -125,8 +109,8 @@ public class PlayerMainCamera : MonoBehaviour
         worldMove.y = 0f;
         transform.Translate(worldMove * _moveSpeed * Time.deltaTime, Space.World);
 
-        float clampedX = Mathf.Clamp(transform.position.x, minX, maxX);
-        float clampedZ = Mathf.Clamp(transform.position.z, minZ, maxZ);
+        float clampedX = Mathf.Clamp(transform.position.x, _minX, _maxX);
+        float clampedZ = Mathf.Clamp(transform.position.z, _minZ, _maxZ);
         transform.position = new Vector3(clampedX, transform.position.y, clampedZ);
     }
 
@@ -137,7 +121,7 @@ public class PlayerMainCamera : MonoBehaviour
         if (scroll != 0)
         {
             _mainCamera.fieldOfView -= scroll * _zoomSpeed * Time.deltaTime;
-            _mainCamera.fieldOfView = Mathf.Clamp(_mainCamera.fieldOfView, minFOV, maxFOV);
+            _mainCamera.fieldOfView = Mathf.Clamp(_mainCamera.fieldOfView, _minFOV, _maxFOV);
         }
     }
 

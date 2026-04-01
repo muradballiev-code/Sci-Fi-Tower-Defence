@@ -6,7 +6,6 @@ public class Enemy : AEnemy, IEnemy
     private float _fireAngleThreshold = 5f;
     [SerializeField]
     private float _fireRate = 5f;
-    [SerializeField]
     private float _nextFireTime = 0.5f;
 
     [SerializeField]
@@ -14,7 +13,8 @@ public class Enemy : AEnemy, IEnemy
 
     [SerializeField]
     private AudioSource _audioSource;
-    public ParticleSystem muzzleFlash;
+    [SerializeField]
+    private ParticleSystem _muzzleFlash;
 
     protected override void Update()
     {
@@ -70,10 +70,10 @@ public class Enemy : AEnemy, IEnemy
             }
             
 
-            if (muzzleFlash != null)
+            if (_muzzleFlash != null)
             {
-                muzzleFlash.gameObject.SetActive(true);
-                muzzleFlash.Play();
+                _muzzleFlash.gameObject.SetActive(true);
+                _muzzleFlash.Play();
             }
         }
     }

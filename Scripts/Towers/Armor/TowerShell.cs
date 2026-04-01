@@ -76,11 +76,4 @@ public class TowerShell : MonoBehaviour
         Instantiate(_hitParticale, transform.position, Quaternion.identity, transform.parent);
         Destroy(gameObject);
     }
-
-    /*
-    public void ReturnToPool()
-    {
-        BulletPooling.Instance.ReturnBullet(gameObject);
-    }
-    */
 }

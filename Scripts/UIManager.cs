@@ -66,11 +66,11 @@ public class UIManager : MonoBehaviour
     private Text _timerText;
 
     [Header("Spawn Enemy Timer")]
-    private float nextSpawnTime;
+    private float _nextSpawnTime;
     [SerializeField]
-    private float firstSpawnDelay = 2f;  //Set how many seconds the first enemy should appear
+    private float _firstSpawnDelay = 2f;  //Set how many seconds the first enemy should appear
     [SerializeField]
-    private float spawnInterval = 5f; //Set interval between spawn
+    private float _spawnInterval = 5f; //Set interval between spawn
 
     [SerializeField]
     private Text _dismantleWeaponFundsText;
@@ -108,12 +108,12 @@ public class UIManager : MonoBehaviour
         if (_gameStart == true)
         {
             //Call Start Spawn Method From SpawnManager script
-            if (Time.time >= nextSpawnTime)
+            if (Time.time >= _nextSpawnTime)
             {
                 //Start spawn enemies
                 SpawnManager.Instance.StartEnemySpawn();
                 //Set different enemy spawn interval
-                nextSpawnTime = Time.time + Random.Range(firstSpawnDelay, spawnInterval);
+                _nextSpawnTime = Time.time + Random.Range(_firstSpawnDelay, _spawnInterval);
             }
         }
 
@@ -136,7 +136,7 @@ public class UIManager : MonoBehaviour
 
             _waveLevelCountText.text = _level.ToString() + " / " + _maxLevel;
 
-            nextSpawnTime = Time.time + firstSpawnDelay; //Set timing to start spawn Enemy
+            _nextSpawnTime = Time.time + _firstSpawnDelay; //Set timing to start spawn Enemy
 
             _timerText.gameObject.SetActive(false);
             _levelStatusImage.gameObject.SetActive(false);

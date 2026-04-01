@@ -29,11 +29,11 @@ public abstract class ATowers : MonoBehaviour
     protected Transform _firePoint; //
 
     [SerializeField]
-    private Material originalMaterial;
+    private Material _originalMaterial;
     [SerializeField]
-    private Material transparentMaterial;
+    private Material _transparentMaterial;
 
-    private Renderer[] towerRenderers;
+    private Renderer[] _towerRenderers;
 
     [SerializeField]
     protected GameObject _towerExplosion; //explosion prefab
@@ -45,7 +45,7 @@ public abstract class ATowers : MonoBehaviour
 
     private void Awake()
     {
-        towerRenderers = gameObject.GetComponentsInChildren<Renderer>();
+        _towerRenderers = gameObject.GetComponentsInChildren<Renderer>();
     }
 
     private void Start()
@@ -171,22 +171,22 @@ public abstract class ATowers : MonoBehaviour
 
     public void SetTransparentMaterial()
     {
-        foreach (Renderer r in towerRenderers)
+        foreach (Renderer r in _towerRenderers)
         {
             if (r != null)
             {
-                r.material = transparentMaterial;
+                r.material = _transparentMaterial;
             }
         }
     }
 
     public void SetOriginalMaterial()
     {
-        foreach (Renderer r in towerRenderers)
+        foreach (Renderer r in _towerRenderers)
         {
             if (r != null)
             {
-                r.material = originalMaterial;
+                r.material = _originalMaterial;
             }
         }
     }
@@ -195,7 +195,7 @@ public abstract class ATowers : MonoBehaviour
     {
         Color color = canPlace ? Color.green : Color.red;
 
-        foreach (Renderer r in towerRenderers)
+        foreach (Renderer r in _towerRenderers)
         {
             if (r != null)
             {
@@ -206,7 +206,7 @@ public abstract class ATowers : MonoBehaviour
 
     public void SetPlacementColorWhite()
     {
-        foreach (Renderer r in towerRenderers)
+        foreach (Renderer r in _towerRenderers)
         {
             if (r != null)
             {

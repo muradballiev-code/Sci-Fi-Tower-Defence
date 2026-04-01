@@ -17,7 +17,7 @@ public class Tower : ATowers, ITower
     private float _enemyDamage = 2.5f; //Set damage to enemy
 
     [SerializeField]
-    private float fireAngleThreshold = 5f;
+    private float _fireAngleThreshold = 5f;
     [SerializeField]
     private float _rotationSpeed = 10f;
 
@@ -30,7 +30,8 @@ public class Tower : ATowers, ITower
 
     [SerializeField]
     private AudioSource _audioSource;
-    public ParticleSystem muzzleFlash;
+    [SerializeField]
+    private ParticleSystem _muzzleFlash;
 
     public int Level()
     {
@@ -62,7 +63,7 @@ public class Tower : ATowers, ITower
 
         float angleDifference = Quaternion.Angle(_turretHead.rotation, lookRotation);
 
-        if (angleDifference < fireAngleThreshold && Time.time >= _nextFireTime)
+        if (angleDifference < _fireAngleThreshold && Time.time >= _nextFireTime)
         {
             Shoot();
             _nextFireTime = Time.time + 1f / _fireRate;
@@ -83,10 +84,10 @@ public class Tower : ATowers, ITower
             shell.SetTarget(_closestEnemy.transform, _enemyDamage);
         }
 
-        if (muzzleFlash != null)
+        if (_muzzleFlash != null)
         {
-            muzzleFlash.gameObject.SetActive(true);
-            muzzleFlash.Play();
+            _muzzleFlash.gameObject.SetActive(true);
+            _muzzleFlash.Play();
         }
 
         _audioSource.Play();
@@ -127,10 +128,10 @@ public class Tower : ATowers, ITower
         {
             _isDestroyed = true;
 
-            if (muzzleFlash != null)
+            if (_muzzleFlash != null)
             {
-                muzzleFlash.gameObject.SetActive(true);
-                muzzleFlash.Play();
+                _muzzleFlash.gameObject.SetActive(true);
+                _muzzleFlash.Play();
             }
 
             Instantiate(_towerExplosion, transform.position, Quaternion.identity);
