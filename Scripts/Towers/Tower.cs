@@ -67,7 +67,6 @@ public class Tower : ATowers, ITower
         {
             Shoot();
             _nextFireTime = Time.time + 1f / _fireRate;
-            //_nextFireTime = Time.time + _fireRate;
         }
     }
 

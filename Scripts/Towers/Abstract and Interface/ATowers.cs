@@ -24,9 +24,9 @@ public abstract class ATowers : MonoBehaviour
     protected float _radiusRange;
 
     [SerializeField]
-    protected Transform _turretHead; //
+    protected Transform _turretHead;
     [SerializeField]
-    protected Transform _firePoint; //
+    protected Transform _firePoint;
 
     [SerializeField]
     private Material _originalMaterial;

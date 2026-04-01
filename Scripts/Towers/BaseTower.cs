@@ -9,9 +9,9 @@ public class BaseTower : MonoBehaviour
     private float _moveSpeed = 35f;
 
     [SerializeField]
-    private Slider _buildSlider; //
+    private Slider _buildSlider;
     [SerializeField]
-    private Slider _healthSlider; //
+    private Slider _healthSlider;
 
     [SerializeField]
     private GameObject[] _firstLevelTowerPrefabs;
